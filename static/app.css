@@ -338,3 +338,12 @@ legend{font-weight:600;font-size:15px;padding:0 0 6px}
 .site+.who{margin-top:-16px}
 @media(max-width:860px){.site{display:none}}
 .wr .btn{background:#fff}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;accent-color:var(--or)}
+.goal-l{display:flex;justify-content:space-between;gap:12px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini dt{color:var(--mute);font-size:14px}
+.mini dd{margin:0;font:700 24px var(--disp)}
+.cols>.box{align-content:start}
+@media(max-width:600px){.mini{grid-template-columns:1fr 1fr}}
+:root{color-scheme:light}
+#calc label:has([type=range]){display:block}

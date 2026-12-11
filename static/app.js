@@ -95,4 +95,17 @@
   $$('[data-msg]').forEach(b => b.addEventListener('click', () => {
     navigator.clipboard?.writeText($('.chat-t', b.closest('.chat')).textContent).then(() => { if (b.tagName === 'BUTTON') b.textContent = 'Скопировано' }, () => {});
   }));
+
+  // Калькулятор дохода
+  const c = $('#calc');
+  if (c) {
+    const d = c.dataset, r = $('#c-r'), rub = n => n.toLocaleString('ru-RU') + ' ₽', steps = d.month.split(',').map(s => s.split(':').map(Number));
+    const run = () => {
+      const deals = Math.floor(r.value * d.days / d.cps), extra = steps.reduce((a, [n, b]) => deals >= n ? b : a, 0);
+      $('#c-n').textContent = r.value;
+      $('#c-sum').textContent = rub(Math.round((deals * d.fee + extra) / 100) * 100);
+      $('#c-why').textContent = 'в месяц, если закрыть ' + deals + ' ' + (deals % 10 === 1 && deals % 100 !== 11 ? 'сделку' : deals % 10 > 1 && deals % 10 < 5 && (deals % 100 < 10 || deals % 100 > 20) ? 'сделки' : 'сделок') + (extra ? ', с бонусом месяца ' + rub(extra) : '');
+    };
+    r.oninput = run; run();
+  }
 }
