@@ -120,7 +120,6 @@
     }
     if (f.id === 'myscript') { s.script = $('#mys').value.trim(); save(); mine(); return tell('Твой скрипт сохранён') }
     if ($('#q', f)) return;
-    tell('Здесь это не сохранится: нужен сайт на хостинге.');
   }, true);
   document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#demo') e.preventDefault() }, true);
 })();

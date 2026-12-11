@@ -79,7 +79,7 @@
     setInterval(async () => {
       if (document.hidden) return;
       try {
-        const { hot } = await (await fetch('/pulse/')).json();
+        const { hot, people } = await (await fetch('/pulse/')).json();
         if (hot > had) {
           const a = document.createElement('a');
           a.href = '/hot/'; a.className = 'msg'; a.textContent = 'Новый клиент ждёт пример сайта';
@@ -87,8 +87,18 @@
           document.title = '(' + hot + ') ' + document.title.replace(/^\(\d+\) /, '');
         }
         had = hot;
+        const box = $('#online');
+        if (box && people) {
+          $('#n-on').textContent = people.filter(m => m.on).length;
+          people.forEach(m => {
+            const li = $('[data-id="' + m.id + '"]', box);
+            if (!li) return;
+            li.classList.toggle('on', m.on); $('small', li).textContent = m.text;
+            const cnt = $('.cnt', li); cnt.textContent = cnt.textContent.replace(/^\d+/, m.today);
+          });
+        }
       } catch {}
-    }, 30000);
+    }, 20000);
   }
 
   // Сообщение клиенту копируется, чтобы вставить в мессенджер
@@ -116,5 +126,17 @@
     const pick = k => { sc.forEach(b => b.classList.toggle('on', b.dataset.sc === k)); $$('[data-scp]').forEach(d => d.hidden = d.dataset.scp !== k) };
     sc.forEach(b => b.onclick = () => { pick(b.dataset.sc); set('script', b.dataset.sc) });
     if (get('script') === 'my') pick('my');
+  }
+
+  // Пока вкладка открыта, человек в сети
+  if ($('[data-ping]')) setInterval(() => { if (!document.hidden) fetch('/ping/').catch(() => {}) }, 60000);
+  $$('[data-pw]').forEach(b => b.onchange = () => document.getElementById(b.dataset.pw).type = b.checked ? 'text' : 'password');
+
+  // Текущий пароль спрашиваем, только если меняют почту или пароль
+  const box = $('#oldbox');
+  if (box) {
+    const mailIn = $('#e'), was = mailIn.value, pass = $('#new');
+    const upd = () => { const need = pass.value !== '' || mailIn.value !== was; box.hidden = !need; $('#old').required = need };
+    mailIn.oninput = pass.oninput = upd; upd();
   }
 }
