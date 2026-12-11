@@ -347,3 +347,10 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;
 @media(max-width:600px){.mini{grid-template-columns:1fr 1fr}}
 :root{color-scheme:light}
 #calc label:has([type=range]){display:block}
+.sc{width:100%}
+.sc button{flex:1;min-height:44px;border:0;background:none;border-radius:22px;font:600 15px "Onest",sans-serif;color:var(--ink);cursor:pointer}
+.sc button.on{background:var(--ink);color:#fff}
+[data-scp]:not([hidden]){display:grid;gap:14px}
+#myscript{display:grid;gap:12px;padding:0 0 14px}
+#mytext{overflow-wrap:anywhere}
+@media(max-width:600px){.top form,.top form input,.top form select{width:100%}}

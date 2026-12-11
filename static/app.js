@@ -103,9 +103,18 @@
     const run = () => {
       const deals = Math.floor(r.value * d.days / d.cps), extra = steps.reduce((a, [n, b]) => deals >= n ? b : a, 0);
       $('#c-n').textContent = r.value;
+      $('#c-q').hidden = r.value <= 150;
       $('#c-sum').textContent = rub(Math.round((deals * d.fee + extra) / 100) * 100);
       $('#c-why').textContent = 'в месяц, если закрыть ' + deals + ' ' + (deals % 10 === 1 && deals % 100 !== 11 ? 'сделку' : deals % 10 > 1 && deals % 10 < 5 && (deals % 100 < 10 || deals % 100 > 20) ? 'сделки' : 'сделок') + (extra ? ', с бонусом месяца ' + rub(extra) : '');
     };
     r.oninput = run; run();
+  }
+
+  // Скрипт компании или свой: выбор запоминается
+  const sc = $$('[data-sc]');
+  if (sc.length) {
+    const pick = k => { sc.forEach(b => b.classList.toggle('on', b.dataset.sc === k)); $$('[data-scp]').forEach(d => d.hidden = d.dataset.scp !== k) };
+    sc.forEach(b => b.onclick = () => { pick(b.dataset.sc); set('script', b.dataset.sc) });
+    if (get('script') === 'my') pick('my');
   }
 }

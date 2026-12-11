@@ -82,6 +82,9 @@
     $('#settarget').addEventListener('demo', () => { s.target = +$('#tg').value.replace(/\D/g, '') || 0; save(); aim() });
   }
 
+  const mine = () => { if ($('#mytext') && s.script) { const t = $('#mytext'); t.textContent = s.script; t.style.whiteSpace = 'pre-line'; $('#mys').value = s.script; $('#myscript').closest('details').open = false } };
+  mine();
+
   // заказ: город и остатки
   const ord = $('#order'), city = $('#city');
   if (ord) {
@@ -110,8 +113,12 @@
       const got = [];
       $$('.niche', f).forEach(c => { const n = +$('[data-max]', c).value, k = $('[name=niche]', c).value; got.push(...free().filter(x => x.niche === k && (!city.value || x.city === city.value)).slice(0, n)) });
       if (!got.length) return tell('Выбери хотя бы одну компанию: нажми «+» у нужной ниши.');
+      const fresh = !list().length, max = fresh ? 150 : Math.max(0, 150 - (s.batch || 0));
+      if (!max) return tell('Пачка уже взята. Прозвони новые компании, и сможешь заказать следующие.');
+      got.length = Math.min(got.length, max); s.batch = fresh ? got.length : (s.batch || 0) + got.length;
       s.mine.push(...got); return go('/calls/', 'В твоей CRM новых компаний: ' + got.length + '. Удачных звонков!');
     }
+    if (f.id === 'myscript') { s.script = $('#mys').value.trim(); save(); mine(); return tell('Твой скрипт сохранён') }
     if ($('#q', f)) return;
     tell('Здесь это не сохранится: нужен сайт на хостинге.');
   }, true);
